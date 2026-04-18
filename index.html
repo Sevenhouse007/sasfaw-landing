@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SammyAsfaw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+
+/* ── Reset & Base ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:       #f5f3ef;
+  --bg2:      #eeecea;
+  --border:   rgba(0,0,0,0.08);
+  --text:     #111216;
+  --muted:    #888078;
+  --blue:     #1d5fd4;
+  --purple:   #6d28d9;
+  --amber:    #b45309;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── Nav ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 48px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+nav.scrolled {
+  border-color: var(--border);
+  background: rgba(245,243,239,0.88);
+  backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--text); }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 60%, rgba(29,95,212,0.05) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 30%, rgba(109,40,217,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.hero-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(64px, 10vw, 130px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin-bottom: 40px;
+}
+
+.hero-name em {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.hero-desc {
+  max-width: 480px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 56px;
+  font-weight: 300;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 7px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  text-transform: uppercase;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tag:hover { color: var(--text); border-color: rgba(255,255,255,0.18); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-scroll span {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ── Section base ── */
+section {
+  border-top: 1px solid var(--border);
+  padding: 120px 48px;
+}
+
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-number {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 60px;
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.section-left h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+}
+
+.section-left p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+  font-weight: 300;
+  margin-bottom: 40px;
+  max-width: 400px;
+}
+
+.cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  transition: gap 0.2s;
+}
+
+.cta-link:hover { gap: 16px; }
+
+/* ── Value Investing ── */
+.s-value { background: var(--bg); }
+.s-value .section-left h2 { color: var(--text); }
+.s-value .cta-link { color: var(--blue); }
+
+.ticker-widget {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+}
+
+.ticker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ticker-header span {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.live-dot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #22c55e;
+  font-weight: 500;
+}
+
+.live-dot::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.ticker-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  transition: background 0.15s;
+}
+
+.ticker-row:last-child { border-bottom: none; }
+.ticker-row:hover { background: rgba(255,255,255,0.02); }
+
+.t-sym {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+}
+
+.t-name { color: var(--muted); font-size: 12px; }
+
+.t-price {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.t-score {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-align: center;
+  min-width: 34px;
+}
+
+.score-a { background: rgba(34,197,94,0.12); color: #22c55e; }
+.score-b { background: rgba(59,127,255,0.12); color: var(--blue); }
+.score-c { background: rgba(245,158,11,0.12); color: #f59e0b; }
+
+/* ── AI Dev ── */
+.s-ai { background: #efecf5; }
+.s-ai .section-left h2 { color: var(--text); }
+.s-ai .cta-link { color: var(--purple); }
+
+.terminal {
+  background: #1e1a2e;
+  border: 1px solid rgba(109,40,217,0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12.5px;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 16px;
+  background: rgba(109,40,217,0.12);
+  border-bottom: 1px solid rgba(109,40,217,0.15);
+}
+
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: #ff5f57; }
+.dot-y { background: #febc2e; }
+.dot-g { background: #28c840; }
+
+.terminal-body { padding: 20px; line-height: 1.9; }
+
+.t-line { display: flex; gap: 10px; }
+.t-prompt { color: var(--purple); user-select: none; }
+.t-cmd { color: #c4b5fd; }
+.t-comment { color: var(--muted); }
+.t-out { color: #6b7394; padding-left: 20px; }
+.t-out.green { color: #4ade80; }
+.t-out.blue { color: #60a5fa; }
+.t-out.amber { color: #fbbf24; }
+.t-blank { height: 8px; }
+
+.cursor {
+  display: inline-block;
+  width: 7px; height: 14px;
+  background: var(--purple);
+  vertical-align: middle;
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Photography ── */
+.s-photo { background: var(--bg); }
+.s-photo .section-left h2 { color: var(--text); }
+.s-photo .cta-link { color: var(--amber); }
+
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 160px 100px 140px;
+  gap: 6px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.film-cell {
+  position: relative;
+  overflow: hidden;
+}
+
+.film-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.film-cell:hover::after { opacity: 0.15; }
+
+.fc1 {
+  grid-column: 1 / 3;
+  background: linear-gradient(135deg, #1a1008 0%, #3d2a0a 40%, #1e1206 100%);
+}
+
+.fc2 {
+  background: linear-gradient(160deg, #080d1a 0%, #0d1a2e 60%, #0a1520 100%);
+}
+
+.fc3 {
+  background: linear-gradient(120deg, #100a18 0%, #1e1028 70%, #120e20 100%);
+}
+
+.fc4 {
+  grid-column: 2 / 4;
+  background: linear-gradient(145deg, #0d1008 0%, #182010 60%, #0e1a08 100%);
+}
+
+.fc5 {
+  background: linear-gradient(170deg, #18100a 0%, #2a1a0c 50%, #1a1208 100%);
+}
+
+.fc6 {
+  grid-column: 1 / 3;
+  background: linear-gradient(130deg, #080d18 0%, #10182a 50%, #0c1520 100%);
+}
+
+.fc7 {
+  background: linear-gradient(155deg, #120a18 0%, #20103a 60%, #160e22 100%);
+}
+
+.film-overlay {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+}
+
+.film-label {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+  font-family: 'SF Mono', monospace;
+}
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  nav { padding: 18px 24px; }
+  .nav-links { display: none; }
+
+  .hero { padding: 100px 24px 80px; }
+
+  section { padding: 80px 24px; }
+
+  .section-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .section-left p { max-width: 100%; }
+
+  footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="nav">
+  <a href="#" class="nav-logo">SammyAsfaw</a>
+  <ul class="nav-links">
+    <li><a href="#value">Value Investing</a></li>
+    <li><a href="#ai">AI Development</a></li>
+    <li><a href="#art">Art & Expression</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Los Angeles, CA</p>
+    <h1 class="hero-name">Sammy<em>Asfaw</em></h1>
+    <p class="hero-desc">
+      I find value where others don't look — in overlooked stocks,
+      in problems worth solving with AI, and in art as
+      the most honest form of self expression.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">Value Investor</span>
+      <span class="tag">AI Builder</span>
+      <span class="tag">Artist</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- Value Investing -->
+<section class="s-value" id="value">
+  <div class="section-inner">
+    <p class="section-number">01 — Value Investing</p>
+    <div class="section-grid">
+      <div class="section-left">
+        <h2>Buy what the<br>market ignores.</h2>
+        <p>
+          I built a fundamentals-driven scanner that surfaces stocks
+          trading at 52-week lows — then scores them on forward P/E,
+          EV/EBITDA, Piotroski F-Score, ROE, and sector-relative value.
+          No noise. Just numbers.
+        </p>
+        <a href="https://scanner.sasfaw.com" class="cta-link">Open the scanner →</a>
+      </div>
+      <div class="section-right">
+        <div class="ticker-widget">
+          <div class="ticker-header">
+            <span>52W Low Scanner</span>
+            <span class="live-dot">Live</span>
+          </div>
+          <div class="ticker-row">
+            <span class="t-sym">BRK.B</span>
+            <span class="t-name">Berkshire Hathaway</span>
+            <span class="t-price">$382.14</span>
+            <span class="t-score score-a">87</span>
+          </div>
+          <div class="ticker-row">
+            <span class="t-sym">BAC</span>
+            <span class="t-name">Bank of America</span>
+            <span class="t-price">$36.52</span>
+            <span class="t-score score-a">81</span>
+          </div>
+          <div class="ticker-row">
+            <span class="t-sym">CVX</span>
+            <span class="t-name">Chevron Corp</span>
+            <span class="t-price">$148.30</span>
+            <span class="t-score score-b">74</span>
+          </div>
+          <div class="ticker-row">
+            <span class="t-sym">PFE</span>
+            <span class="t-name">Pfizer Inc</span>
+            <span class="t-price">$25.71</span>
+            <span class="t-score score-b">68</span>
+          </div>
+          <div class="ticker-row">
+            <span class="t-sym">UPS</span>
+            <span class="t-name">United Parcel Service</span>
+            <span class="t-price">$112.44</span>
+            <span class="t-score score-c">59</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI Dev -->
+<section class="s-ai" id="ai">
+  <div class="section-inner">
+    <p class="section-number">02 — AI Software Development</p>
+    <div class="section-grid">
+      <div class="section-left">
+        <h2>Build tools that<br>think with you.</h2>
+        <p>
+          I design and ship AI-native software — autonomous agents,
+          intelligent pipelines, and full-stack products built on
+          large language models. From idea to production,
+          fast and without shortcuts.
+        </p>
+        <a href="#" class="cta-link">Work in progress →</a>
+      </div>
+      <div class="section-right">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot dot-r"></span>
+            <span class="dot dot-y"></span>
+            <span class="dot dot-g"></span>
+          </div>
+          <div class="terminal-body">
+            <div class="t-line">
+              <span class="t-prompt">›</span>
+              <span class="t-cmd">claude run pipeline.py</span>
+            </div>
+            <div class="t-out">Initializing agent...</div>
+            <div class="t-blank"></div>
+            <div class="t-line">
+              <span class="t-prompt">›</span>
+              <span class="t-cmd">fetch_screener<span class="t-comment">(count=250)</span></span>
+            </div>
+            <div class="t-out green">✓ 250 stocks fetched</div>
+            <div class="t-line">
+              <span class="t-prompt">›</span>
+              <span class="t-cmd">score_fundamentals<span class="t-comment">(batch)</span></span>
+            </div>
+            <div class="t-out blue">⟳ scoring 250 symbols...</div>
+            <div class="t-out green">✓ 214 scored, 36 skipped</div>
+            <div class="t-blank"></div>
+            <div class="t-line">
+              <span class="t-prompt">›</span>
+              <span class="t-cmd">top_picks<span class="t-comment">(tier="strong")</span></span>
+            </div>
+            <div class="t-out amber">→ BRK.B  87pts  Financial</div>
+            <div class="t-out amber">→ BAC    81pts  Financial</div>
+            <div class="t-out amber">→ CVX    74pts  Energy</div>
+            <div class="t-blank"></div>
+            <div class="t-line">
+              <span class="t-prompt">›</span>
+              <span class="cursor"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Art of Self Expression -->
+<section class="s-photo" id="art">
+  <div class="section-inner">
+    <p class="section-number">03 — Art of Self Expression</p>
+    <div class="section-grid">
+      <div class="section-left">
+        <h2>Creating beyond<br>the algorithm.</h2>
+        <p>
+          Photography, video, and visual storytelling as acts of presence.
+          Art is how I stay human — a counterweight to data and code,
+          and the truest way I know to say something that numbers can't.
+        </p>
+        <a href="#" class="cta-link">Portfolio coming soon →</a>
+      </div>
+      <div class="section-right">
+        <div class="film-grid">
+          <div class="film-cell fc1">
+            <div class="film-overlay"></div>
+            <span class="film-label">35mm · 2026</span>
+          </div>
+          <div class="film-cell fc2">
+            <div class="film-overlay"></div>
+            <span class="film-label">Digital</span>
+          </div>
+          <div class="film-cell fc3">
+            <div class="film-overlay"></div>
+          </div>
+          <div class="film-cell fc4">
+            <div class="film-overlay"></div>
+            <span class="film-label">Los Angeles</span>
+          </div>
+          <div class="film-cell fc5">
+            <div class="film-overlay"></div>
+          </div>
+          <div class="film-cell fc6">
+            <div class="film-overlay"></div>
+            <span class="film-label">Cinematic · 4K</span>
+          </div>
+          <div class="film-cell fc7">
+            <div class="film-overlay"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span class="footer-name">SammyAsfaw</span>
+  <span class="footer-copy">© 2026 — Los Angeles</span>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+</script>
+
+</body>
+</html>
